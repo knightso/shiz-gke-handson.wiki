@@ -55,4 +55,16 @@ $ docker run --rm hello-world
 $ docker run -it -p 8080:80 nginx
 ```
 
+デタッチします。
+
+```
+Ctrl+P, Ctrl+Q
+```
+
+または `-d` オプションで起動と同時にデタッチできます。
+
+```
+$ docker run -dit -p 8080:80 nginx
+```
+
 
