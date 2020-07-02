@@ -115,4 +115,3 @@ FYI: Cloud Shellを使っていない方は下記を参照ください。
 https://cloud.google.com/container-registry/docs/pushing-and-pulling?hl=ja
 
 GCPコンソール左メニューから「ツール」→「Container Registry」を参照し、イメージが登録されていることを確認します。
-
