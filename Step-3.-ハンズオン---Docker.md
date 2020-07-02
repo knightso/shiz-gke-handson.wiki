@@ -55,11 +55,15 @@ $ docker run --rm hello-world
 $ docker run -it -p 8080:80 nginx
 ```
 
+`-p` オプションでコンテナ内のポートとホストのポートをマッピングしています。
+
+ブラウザで `http://localhost:8080/` を確認してください。  
 Cloud Shell上で起動した場合は、Cloud Shell右上の「ウェブでプレビュー」アイコンをクリックすると確認出来ます。
 
 ![スクリーンショット 2020-07-02 17 20 41](https://user-images.githubusercontent.com/3641638/86334662-7bfd6680-bc88-11ea-92a8-8ccc5a30ed6a.png)
 
-デタッチします。
+デタッチします。  
+`docker ps` でコンテナの状態を確認してみてください。
 
 ```
 Ctrl+P, Ctrl+Q
@@ -71,4 +75,44 @@ Ctrl+P, Ctrl+Q
 $ docker run -dit -p 8080:80 nginx
 ```
 
+コンテナに入ってシェルを起動します。
+
+```
+$ docker exec -it <コンテナID> /bin/sh
+```
+
+nginxのデフォルトドキュメントルート（`/var/www/html`）に適当なhtmlファイルを配置します。  
+ブラウザで反映されたか確認してください。  
+作業が終了したらexitでシェルを抜けます。
+
+コンテナを終了します。
+
+```
+$ docker stop <コンテナID>
+```
+
+再度実行して、追加したファイルが見られるかどうか確認してください。
+
+コンテナ内部について下記コマンドで確認してみてください。
+
+* docker inspect
+* docker diff
+
+コンテナからイメージを作成します。
+
+```
+$ docker commit <コンテナ名> <イメージ名>:<タグ>
+```
+
+Container Registryに登録します。
+
+```
+$ docker tag <イメージ名>:<タグ> gcr.io/<GCPプロジェクトID>/<イメージ名>:<タグ>
+$ docker push gcr.io/<GCPプロジェクトID>/<イメージ名>:<タグ>
+```
+
+FYI: Cloud Shellを使っていない方は下記を参照ください。  
+https://cloud.google.com/container-registry/docs/pushing-and-pulling?hl=ja
+
+GCPコンソール左メニューから「ツール」→「Container Registry」を参照し、イメージが登録されていることを確認します。
 
