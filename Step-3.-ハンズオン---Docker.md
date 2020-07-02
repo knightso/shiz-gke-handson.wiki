@@ -55,6 +55,10 @@ $ docker run --rm hello-world
 $ docker run -it -p 8080:80 nginx
 ```
 
+Cloud Shell上で起動した場合は、Cloud Shell右上の「ウェブでプレビュー」アイコンをクリックすると確認出来ます。
+
+![スクリーンショット 2020-07-02 17 20 41](https://user-images.githubusercontent.com/3641638/86334662-7bfd6680-bc88-11ea-92a8-8ccc5a30ed6a.png)
+
 デタッチします。
 
 ```
