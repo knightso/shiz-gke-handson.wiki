@@ -17,3 +17,28 @@ Dockerを用いることで下記メリットを得ることができます。
 <img src="https://docs.docker.com/images/VM%402x.png" width="500"/>
 
 （画像引用: https://docs.docker.com/get-started/）
+
+## アーキテクチャと用語
+
+<img src="https://docs.docker.com/engine/images/architecture.svg" width="800"/>
+
+(画像引用: https://docs.docker.com/get-started/overview/#docker-architecture)
+
+## Dockerエンジン
+
+Dockerはクライアントサーバー型アーキテクチャとなっています。  
+リクエストを受け取り処理を行うサーバー（Dockerデーモン）と、それに対してリクエストを送信するクライアント（Dockerクライアント）をひっくるめてDockerエンジンと呼びます。
+
+## Dockerデーモン
+
+Dockerデーモン（dockerd）はDocker APIリクエストを受け取ってDockerオブジェクト（イメージ、コンテナ、ネットワーク、ファイルシステムetc）の管理を行います。
+
+## Dockerクライアント
+
+Dockerクライアント（docker）はDockerデーモンのAPIにリクエストを送信する為のコマンドです。
+
+## Dockerレジストリ
+
+DockerレジストリはDockerイメージを保存する空間です。レジストリに登録することで他のユーザーとイメージを共有することができます。  
+Docker社が提供している `Docker Hub` がメジャーですが、本ハンズオンではGCPのサービスである[Container Registry](https://cloud.google.com/container-registry/docs/overview?hl=ja)を利用します。
+
