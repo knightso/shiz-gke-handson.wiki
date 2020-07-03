@@ -71,9 +71,9 @@ $ openssl x509 -in helloworld.csr -out helloworld.crt -req -signkey helloworld.k
 
 「Preview setup and YAML」を選択し、「INGRESS YAML」から設定YAML内容をコピー＆保存しておく。
 
-「CREATE」ボタンをクリックする。
+「CREATE」ボタンをクリックする。INGRESS作成には少し時間がかかります。
 
-
+ブラウザで確認。※Chromeだとオレオレ証明書表示できないのでSafariで開きます
 
 
 # 最後に（重要！！！）
