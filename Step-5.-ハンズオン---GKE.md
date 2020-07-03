@@ -22,6 +22,41 @@ GCPコンソールKubernetes Engineメニューから「クラスタ」を選択
 
 ![スクリーンショット 2020-07-03 14 40 17](https://user-images.githubusercontent.com/3641638/86435558-3352b580-bd3b-11ea-82d3-aa23a699435e.png)
 
+「コンテナの編集」画面で「既存のコンテナイメージ」を選択し、「イメージパス」にStep 3でContainer Registoryにpushしたhelloworldイメージを選択。  
+他はそのままで「完了」、「続行」を続けてクリック。
+
+「構成」設定画面が表示されるのでは名前のみ `helloworld` に変更。ラベルの値も自動でhelloworldに変更されることを確認すること。
+
+後の手順で使うので構成yamlを表示し、コピー＆保存しておく。（ファイル名:deployment.yaml）
+
+「デプロイ」をクリック。
+
+## サービスの公開
+
+Podにデプロイされたアプリケーションを外部からアクセス出来る様にする為に、サービスを公開する必要があります。
+
+GCPコンソールKubernetes Engine左部メニューから「ワークロード」を選択。画面上部の「デプロイ」をクリック。  
+「サービスの公開」→「公開」をクリック。
+
+![スクリーンショット 2020-07-03 15 00 25](https://user-images.githubusercontent.com/3641638/86436840-0c49b300-bd3e-11ea-9281-d0c032eeafc1.png)
+
+「新しいポートマッピング」の設定はそのまま（ポート:80、プロトコル:TCP）で「完了」をクリック。
+
+後の手順で使うので「YAMLを表示」で設定YAMLを表示し、コピー＆保存しておく。（ファイル名:service.yaml）
+
+「公開」をクリック。
+
+GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して「サービスの詳細」画面を表示する。
+
+「外部エンドポイント」のホスト＆ポートをクリックしてhelloworldアプリが動作していることを確認する。
+
+## Ingressでhttpsアクセス
+
+GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して画面上部「INGRESSを作成」をクリックする。
+
+![スクリーンショット 2020-07-03 15 19 32](https://user-images.githubusercontent.com/3641638/86438033-ba565c80-bd40-11ea-9805-ad983d628620.png)
+
+
 
 
 # 最後に（重要！！！）
