@@ -129,8 +129,12 @@ $ mkdir webapp
 $ cd webapp
 ```
 
-デプロイするWEBアプリケーションを作成します。
-ここではGo言語で書きます。
+デプロイするWEBアプリケーションを作成します。  
+ここではGo言語で書きます。  
+（本ステップで作成したイメージはそのまま後続ステップでも使用します）
+
+FYI: [Docker Hub golangイメージ](https://hub.docker.com/_/golang)
+
 
 
 
