@@ -56,6 +56,23 @@ GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress
 
 ![スクリーンショット 2020-07-03 15 19 32](https://user-images.githubusercontent.com/3641638/86438033-ba565c80-bd40-11ea-9805-ad983d628620.png)
 
+「Ingressタイプ」が「外部HTTP/Sロードバランサ」になっていることを確認し、任意の名前（ここではhelloworld-ingress）を設定する。
+
+「Host and path rules」を選択し、Backendsに作成済サービスを選択する。
+
+「Frontend configuration」を選択し、プロトコル「HTTPS」を選択。「証明書」で「新しい証明書を作成」を選択し、秘密鍵と証明書を登録する。
+
+証明書生成手順  
+```
+$ openssl genrsa -out helloworld.key 2048
+$ openssl req -new -key helloworld.key -out helloworld.csr
+$ openssl x509 -in helloworld.csr -out helloworld.crt -req -signkey helloworld.key -days 365
+```
+
+「Preview setup and YAML」を選択し、「INGRESS YAML」から設定YAML内容をコピー＆保存しておく。
+
+「CREATE」ボタンをクリックする。
+
 
 
 
