@@ -133,8 +133,37 @@ $ cd webapp
 ここではGo言語で書きます。  
 （本ステップで作成したイメージはそのまま後続ステップでも使用します）
 
+[helloworld.go](https://github.com/knightso/shiz-gke-handson/commit/92082a166f16d46a55b8b1f2e98f754c2d9f98b1#diff-e2748ae9efc46e149a72e86a95c56c46)
+
+実行してブラウザで動作を確認してください。  
+
+```
+$ go run helloworld.go
+```
+
+次にDockerfileを記述します。
+
+[Dockerfile](https://github.com/knightso/shiz-gke-handson/commit/92082a166f16d46a55b8b1f2e98f754c2d9f98b1#diff-91b0341ec8d1eed7ca8faf41a15fe8dc)
+
 FYI: [Docker Hub golangイメージ](https://hub.docker.com/_/golang)
 
+ビルドします。
 
+```
+$ docker build -t helloworld .
+```
+
+作成したイメージからコンテナを起動して動作確認してみてください。
+
+また、Container Registryにpushしてみてください。
+
+```
+$ docker run -p 8080:80 helloworld
+```
+
+```
+$ docker tag helloworld gcr.io/shiz-gke-handson/helloworld
+$ docker push gcr.io/shiz-gke-handson/helloworld
+```
 
 
