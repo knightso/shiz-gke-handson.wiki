@@ -115,3 +115,22 @@ FYI: Cloud Shellを使っていない方は下記を参照ください。
 https://cloud.google.com/container-registry/docs/pushing-and-pulling?hl=ja
 
 GCPコンソール左メニューから「ツール」→「Container Registry」を参照し、イメージが登録されていることを確認します。
+
+## Dockerビルド
+
+Dockerfileという設定ファイルを用いて、Dockerイメージをビルドすることができます。
+
+ここでは独自WEBアプリケーションイメージをビルドします。
+
+まず、作業ディレクトリを作成し、そこに移動します。
+
+```
+$ mkdir webapp
+$ cd webapp
+```
+
+デプロイするWEBアプリケーションを作成します。
+ここではGo言語で書きます。
+
+
+
