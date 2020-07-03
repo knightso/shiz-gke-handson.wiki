@@ -4,14 +4,14 @@ Step 3で作成したアプリケーションをGKEにデプロイします。
 
 GCPコンソール右メニューから「コンピューティング」→「kubernetes Engine」を選択。  
 「クラスタを作成」をクリック。  
-「Kubernetes Engine API を有効にしています。1 分以上かかることがあります。」という表示が出た場合は待機する。
+「Kubernetes Engine API を有効にしています。1 分以上かかることがあります。」という表示が出た場合は待機して下さい。
 
 ![スクリーンショット 2020-07-03 14 22 10](https://user-images.githubusercontent.com/3641638/86434571-bd4d4f00-bd38-11ea-9ac2-e37dfd018f90.png)
 
-下記変更。あとはデフォルトのままでOK。
+下記変更。あとはデフォルトのままでOKです。
 
 * 名前 - 任意ですが共有サンドボックスを利用されている方は判別しやすい用ユーザー名をつけておいてください。
-* ゾーン - asia-northeast1-a ※末尾アルファベットはどこでもOK  
+* ゾーン - asia-northeast1-a ※末尾アルファベットはどこでもOK
 
 「作成」をクリック。  
 クラスタが作成されるのを待ちます（少し時間がかかります）。
@@ -25,9 +25,9 @@ GCPコンソールKubernetes Engineメニューから「クラスタ」を選択
 「コンテナの編集」画面で「既存のコンテナイメージ」を選択し、「イメージパス」にStep 3でContainer Registoryにpushしたhelloworldイメージを選択。  
 他はそのままで「完了」、「続行」を続けてクリック。
 
-「構成」設定画面が表示されるのでは名前のみ `helloworld` に変更。ラベルの値も自動でhelloworldに変更されることを確認すること。
+「構成」設定画面が表示されるのでは名前のみ `helloworld` に変更。ラベルの値も自動でhelloworldに変更されることを確認してください。
 
-後の手順で使うので構成yamlを表示し、コピー＆保存しておく。（ファイル名:deployment.yaml）
+後の手順で使うので構成yamlを表示し、コピー＆保存しておいてください。（ファイル名:deployment.yaml）
 
 「デプロイ」をクリック。
 
@@ -46,21 +46,21 @@ GCPコンソールKubernetes Engine左部メニューから「ワークロード
 
 「公開」をクリック。
 
-GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して「サービスの詳細」画面を表示する。
+GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して「サービスの詳細」画面を表示。
 
-「外部エンドポイント」のホスト＆ポートをクリックしてhelloworldアプリが動作していることを確認する。
+「外部エンドポイント」のホスト＆ポートをクリックしてhelloworldアプリが動作していることを確認してください。
 
 ## Ingressでhttpsアクセス
 
-GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して画面上部「INGRESSを作成」をクリックする。
+GCPコンソールKubernetes Engine左部メニューから「ServicesとIngress」を選択、作成したサービスを選択して画面上部「INGRESSを作成」をクリック。
 
 ![スクリーンショット 2020-07-03 15 19 32](https://user-images.githubusercontent.com/3641638/86438033-ba565c80-bd40-11ea-9805-ad983d628620.png)
 
-「Ingressタイプ」が「外部HTTP/Sロードバランサ」になっていることを確認し、任意の名前（ここではhelloworld-ingress）を設定する。
+「Ingressタイプ」が「外部HTTP/Sロードバランサ」になっていることを確認し、任意の名前（ここではhelloworld-ingress）を設定。
 
-「Host and path rules」を選択し、Backendsに作成済サービスを選択する。
+「Host and path rules」を選択し、Backendsに作成済サービスを選択。
 
-「Frontend configuration」を選択し、プロトコル「HTTPS」を選択。「証明書」で「新しい証明書を作成」を選択し、秘密鍵と証明書を登録する。
+「Frontend configuration」を選択し、プロトコル「HTTPS」を選択。「証明書」で「新しい証明書を作成」を選択し、秘密鍵と証明書を登録。
 
 証明書生成手順  
 ```
@@ -69,12 +69,11 @@ $ openssl req -new -key helloworld.key -out helloworld.csr
 $ openssl x509 -in helloworld.csr -out helloworld.crt -req -signkey helloworld.key -days 365
 ```
 
-「Preview setup and YAML」を選択し、「INGRESS YAML」から設定YAML内容をコピー＆保存しておく。
+「Preview setup and YAML」を選択し、「INGRESS YAML」から設定YAML内容をコピー＆保存しておいてください。
 
 「CREATE」ボタンをクリックする。INGRESS作成には少し時間がかかります。
 
 ブラウザで確認。※Chromeだとオレオレ証明書表示できないのでSafariで開きます
-
 
 # 最後に（重要！！！）
 
