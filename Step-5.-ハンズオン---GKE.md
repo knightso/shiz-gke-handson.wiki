@@ -75,6 +75,35 @@ $ openssl x509 -in helloworld.csr -out helloworld.crt -req -signkey helloworld.k
 
 ブラウザで確認。※Chromeだとオレオレ証明書表示できないのでSafariで開きます
 
+## YAMLによるデプロイ
+
+まず事前準備として下記コマンドを実行します。
+
+```
+$ gcloud config set project <プロジェクトID>
+$ gcloud container clusters get-credentials <クラスタ名> --zone=<ゾーン名 例:asia-northeast1-a>
+```
+
+これにより、kubectlコマンドにクラスタが紐づきます。
+
+アプリ（Pod）をデプロイします。
+
+```
+$ kubectl apply -f deployment.yaml
+```
+
+サービスをデプロイします。
+
+```
+$ kubectl apply -f service.yaml 
+```
+
+Ingressをデプロイします。
+
+```
+$ kubectl apply -f ingress.yaml
+```
+
 # 最後に（重要！！！）
 
 作成したクラスタを削除しておいてください。忘れると継続して課金が発生します。
