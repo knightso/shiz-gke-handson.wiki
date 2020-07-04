@@ -81,7 +81,7 @@ $ docker run -dit -p 8080:80 nginx
 $ docker exec -it <コンテナID> /bin/sh
 ```
 
-nginxのデフォルトドキュメントルート（`/var/www/html`）に適当なhtmlファイルを配置します。  
+nginxのデフォルトドキュメントルート（`/usr/share/nginx/html`）に適当なhtmlファイルを配置します。  
 ブラウザで反映されたか確認してください。  
 作業が終了したらexitでシェルを抜けます。
 
